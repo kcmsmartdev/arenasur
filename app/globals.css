@@ -1,26 +1,95 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  -color-primary: #173f3a;
+  --color-secondary: #dce5dd;
+  --color-accent: #d9a421;
+  --color-body:#F5F2E9;
+  --color-black: #1c1c1c;
+  --color-white: #ffffff;
+  --color-gray: #e6e0cf;
+  --color-darkGray: #6e6e6e;
+
+  --color-negative: #ff4848;
+  --color-positive: #3d6e02;
+  --color-alert: #885e01;
+}
+@theme {
+  --font-satoshi: var(--font-satoshi);
+  --color-primary: #173f3a;
+  --color-secondary: #dce5dd;
+  --color-accent: #d9a421;
+  --color-primary-light: #e6e0cf;
+  --color-body:#F5F2E9;
+
+  --color-black: #1c1c1c;
+  --color-white: #ffffff;
+  --color-gray: #c5c5c5;
+  --color-darkGray: #464646;
+
+  --color-negative: #ff4848;
+  --color-positive: #3d6e02;
+  --color-alert: #885e01;
+
+  --text-h2: clamp(1.5rem, 5vw, 3rem);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer {
+  .contenedor {
+    @apply max-w-7xl w-full mx-auto p-5;
+  }
+  .eyesbrowns {
+    @apply text-xs text-darkGray font-bold tracking-wider;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+
+.feature-progress {
+  background: linear-gradient(
+    90deg,
+    #173F3A 0%,
+    #65A69A 30%,
+    #173F3A 68%,
+    #DDA21C 100%
+  );
+  border-radius: 999px;
+  transform: scaleX(0);
+  animation-name: feature-progress;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes feature-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Sin movimiento: la línea queda completa y no hay auto-avance. */
+@media (prefers-reduced-motion: reduce) {
+  .feature-progress {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
+
+@media (max-width: 767px) {
+  .define-card {
+    position: sticky;
+    /* Cada tarjeta se detiene un poco más abajo que la anterior,
+       así se ve el borde superior de las que quedan debajo */
+    top: calc(5.5rem + var(--i) * 1rem);
+    /* Espacio extra para que haya recorrido de scroll entre tarjetas */
+    margin-bottom: 1.5rem;
+    box-shadow: 0 -8px 24px rgb(0 0 0 / 0.06);
+  }
+}
+
+@media (max-width: 767px) {
+  .define-card {
+    position: sticky;
+    top: calc(6rem + var(--i) * 1.25rem);
+    box-shadow: 0 -8px 24px rgb(0 0 0 / 0.08);
+  }
 }
